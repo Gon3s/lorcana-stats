@@ -36,7 +36,7 @@ jobs:
         run: git diff --exit-code -- css/tailwind.css vendor/chart.umd.js vendor/papaparse.min.js
 
       - name: 📤 Uploader le CSS généré
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: tailwind-css
           path: css/tailwind.css
@@ -73,7 +73,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: 📥 Récupérer le CSS généré
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: tailwind-css
           path: css/
