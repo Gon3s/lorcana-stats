@@ -9,8 +9,8 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "chart.js": "4.6.1",
-    "papaparse": "5.7.1",
+    "chart.js": "4.6.3",
+    "papaparse": "5.7.2",
     "tailwindcss": "^4.3.5"
   }
 }
