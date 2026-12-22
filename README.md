@@ -30,23 +30,15 @@
 | **Ordre de jeu**      | Win rate OTP vs OTD                                                         |
 | **Durée des parties** | Histogramme de distribution                                                 |
 
-### Statistiques par Encre
-
-| Section                     | Contenu                                                |
-| --------------------------- | ------------------------------------------------------ |
-| **Winrate par deck**        | Tes combinaisons de couleurs, classées par performance |
-| **Winrate vs adversaire**   | Contre quels archétypes tu performes                   |
-| **Winrate par combinaison** | Chaque bicolorité avec barre de progression            |
-| **Matrice de matchups**     | Grille encre × encre colorisée par force du matchup    |
-
 ### Analyses avancées
 
-| Section                      | Contenu                                               |
-| ---------------------------- | ----------------------------------------------------- |
-| **Momentum**                 | Win rate glissant sur 5 parties + détection de séries |
-| **Prédicteur de matchup**    | Win rate historique contre chaque combinaison adverse |
-| **Comparaison hebdomadaire** | Cette semaine vs semaine précédente                   |
-| **Meilleur/Pire deck**       | Classement récent (20 dernières parties)              |
+| Section                      | Contenu                                                                    |
+| ---------------------------- | -------------------------------------------------------------------------- |
+| **Prédicteur de matchup**    | Win rate historique contre chaque combinaison adverse, avec détail OTP/OTD |
+| **Matrice de matchups**      | Ta combinaison × combinaison adverse, colorisée par force du matchup       |
+| **Momentum**                 | Win rate glissant sur 5 parties + détection de séries                      |
+| **Comparaison hebdomadaire** | Cette semaine vs semaine précédente                                        |
+| **Journal des parties**      | Toutes les parties, 20 par page                                            |
 
 ### Page Mes Decks
 
@@ -59,7 +51,8 @@
 
 - **Deck** — sélecteur avec sous-filtre par version si plusieurs versions détectées
 - **File de jeu** — filtre par queue (Ranked, Casual…), masqué si une seule file
-- **Période** — plage de dates avec défaut à 15 derniers jours
+- **Ordre** — OTP ou OTD
+- **Période** — plage de dates, toutes les parties par défaut
 - Tous les graphiques se mettent à jour en temps réel
 
 ---
@@ -80,9 +73,9 @@
 | Couche      | Technologie                                                      |
 | ----------- | ---------------------------------------------------------------- |
 | Langage     | Vanilla JavaScript (ES Modules, sans bundler)                    |
-| Styles      | Tailwind CSS v3 + variables CSS personnalisées                   |
-| Graphiques  | [Chart.js 4.4.1](https://chartjs.org) — vendorisé (`vendor/`)    |
-| Parsing CSV | [PapaParse 5.4.1](https://papaparse.com) — vendorisé (`vendor/`) |
+| Styles      | Tailwind CSS 4 + variables CSS personnalisées                    |
+| Graphiques  | [Chart.js 4](https://chartjs.org) — vendorisé (`vendor/`)        |
+| Parsing CSV | [PapaParse 5](https://papaparse.com) — vendorisé (`vendor/`)     |
 | Polices     | [Cinzel + Crimson Pro](https://fonts.google.com)                 |
 | Déploiement | GitHub Pages (principal) · Vercel (miroir)                       |
 | CI/CD       | GitHub Actions                                                   |
@@ -95,16 +88,16 @@ Aucun framework, bundler ou transpileur — les modules ES sont chargés directe
 
 ```
 lorcana-stats/
-├── index.html                  # Point d'entrée unique
+├── index.html                  # Tableau de bord
 ├── decks.html                  # Page Mes Decks
 ├── assets/
 │   ├── logo.svg                # Logo de l'application
 │   └── inks/                   # Icônes officielles Lorcana (PNG)
 ├── screenshots/
-│   └── preview.svg             # Aperçu du dashboard
+│   └── preview.png             # Aperçu du dashboard
 ├── css/
 │   ├── style.css               # Styles personnalisés + variables CSS
-│   ├── tailwind.input.css      # Directives Tailwind (@tailwind …)
+│   ├── tailwind.input.css      # Entrée Tailwind (@import, @config)
 │   └── tailwind.css            # Généré — ne pas modifier manuellement
 ├── js/
 │   ├── app.js                  # Orchestrateur principal
@@ -118,8 +111,10 @@ lorcana-stats/
 │   └── pages/
 │       └── decks.js            # Page Mes Decks
 ├── vendor/
-│   ├── chart.umd.js            # Chart.js 4.4.1 (régénéré via npm run build:vendor)
-│   └── papaparse.min.js        # PapaParse 5.4.1 (régénéré via npm run build:vendor)
+│   ├── chart.umd.js            # Chart.js (régénéré via npm run build:vendor)
+│   └── papaparse.min.js        # PapaParse (régénéré via npm run build:vendor)
+├── scripts/
+│   └── capture_ui.py           # Captures headless des pages
 ├── data/
 │   └── game-history.csv        # CSV d'exemple pour les tests
 └── .github/workflows/          # CI (validation) + CD (déploiement)
