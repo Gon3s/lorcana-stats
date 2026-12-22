@@ -46,8 +46,12 @@
 .filter-date:focus-visible { outline: none; border-color: var(--gold); }
 .goal-input:focus-visible   { outline: none; border-color: var(--gold); }
 
-/* ── Reset ── */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+/* ── Reset ──
+   Dans @layer base : hors layer, il l'emporterait sur les utilitaires Tailwind 4
+   (px-8, mx-auto…), qui sont dans @layer utilities. */
+@layer base {
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+}
 html { scroll-behavior: smooth; }
 body {
   background: var(--ink);
