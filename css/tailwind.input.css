@@ -1,2 +1,9 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
+
+/* Tailwind analyse tout le dépôt : sans ces exclusions, un mot de la documentation
+   (« table », « transition »…) ajoute une classe au CSS livré et fait échouer la CI. */
+@source not "../CLAUDE.md";
+@source not "../README.md";
+@source not "../.claude";
+@source not "../scripts";
