@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CHROMES = ("google-chrome", "chromium", "chromium-browser")
 WIDTHS = {"bureau": 1280, "mobile": 390}
-FULL_HEIGHT = {"bureau": 5000, "mobile": 9000}
+FULL_HEIGHT = {"bureau": 5600, "mobile": 9500}
 SECTION_HEIGHT = 1000
 PARALLEL = 4
 TIMEOUT = 20

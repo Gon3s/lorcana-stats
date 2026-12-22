@@ -24,10 +24,10 @@ Depuis la racine, avec le dossier temporaire de la session pour `<dossier>` :
 python3 scripts/capture_ui.py index.html decks.html --out <dossier>
 ```
 
-Une capture bureau (1280 px) et une mobile (390 px) par page, sur toute la hauteur, avec `data/game-history.csv` chargé. Les messages
+Une capture bureau (1280 px) et une mobile (390 px) par page, avec `data/game-history.csv` chargé. Les messages
 de la console du navigateur sont affichés et font échouer la commande.
 
-La capture complète est très haute : elle sert à voir la mise en page. Pour lire une zone, cadrer dessus :
+La capture couvre tout le tableau de bord, mais seulement le haut de Mes Decks, bien plus longue. Elle sert à voir la mise en page. Pour lire une zone, cadrer dessus :
 
 ```bash
 python3 scripts/capture_ui.py index.html --section "Matrice" --out <dossier>
